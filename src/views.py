@@ -15,10 +15,10 @@ from typing import Any
 
 from soar_sdk.models.view import ViewContext
 
-from .utils import normalize_result_data
 from .actions.get_question_results import GetQuestionResultsOutput
 from .actions.list_processes import ListProcessesOutput
 from .actions.run_query import RunQueryOutput
+from .utils import normalize_result_data
 
 
 def _result_sets_context(title: str, context: ViewContext, outputs: list[Any]) -> dict:

@@ -18,7 +18,6 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any
 
 import httpx
-
 from soar_sdk.exceptions import ActionFailure
 
 from .auth import get_auth

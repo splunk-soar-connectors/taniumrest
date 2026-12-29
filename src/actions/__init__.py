@@ -13,6 +13,11 @@
 # limitations under the License.
 from soar_sdk.app import App
 
+from ..views import (
+    get_question_results_view,
+    list_processes_view,
+    run_query_view,
+)
 from .create_group import CreateGroupSummaryOutput, create_group
 from .delete_group import DeleteGroupSummaryOutput, delete_group
 from .execute_action import ExecuteActionSummaryOutput, execute_action
@@ -24,11 +29,6 @@ from .make_request import make_request
 from .parse_question import ParseQuestionSummaryOutput, parse_question
 from .run_query import RunQuerySummaryOutput, run_query
 from .terminate_process import TerminateProcessSummaryOutput, terminate_process
-from ..views import (
-    get_question_results_view,
-    list_processes_view,
-    run_query_view,
-)
 
 
 def register_actions(app: App) -> App:
