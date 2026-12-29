@@ -56,9 +56,7 @@ class GetQuestionResultsResultSetsOutput(PermissiveActionOutput):
     expire_seconds: float | None = OutputField(example_values=[0])
     filtered_row_count: float | None = OutputField(example_values=[1])
     filtered_row_count_machines: float | None = OutputField(example_values=[1])
-    id: float | None = OutputField(
-        cef_types=["taniumrest question id"], example_values=[58377]
-    )
+    id: float | None = OutputField(cef_types=["taniumrest question id"], example_values=[58377])
     issue_seconds: float | None = OutputField(example_values=[0])
     item_count: float | None = OutputField(example_values=[1])
     mr_passed: float | None = OutputField(example_values=[1])
@@ -102,9 +100,7 @@ def get_question_results(
 
     try:
         with get_client(asset) as client:
-            response = client.request(
-                "GET", endpoint_question_result_data(params.question_id)
-            )
+            response = client.request("GET", endpoint_question_result_data(params.question_id))
     except ActionFailure as e:
         raise ActionFailure(f"Getting question results failed. {e}") from e
 

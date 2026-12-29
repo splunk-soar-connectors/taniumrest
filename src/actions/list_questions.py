@@ -21,9 +21,7 @@ from ..tanium_client import get_client
 
 
 class ListQuestionsParams(Params):
-    list_saved_questions: bool = Param(
-        description="Retrieve Saved Questions", default=True
-    )
+    list_saved_questions: bool = Param(description="Retrieve Saved Questions", default=True)
 
 
 class ArchiveOwnerOutput(PermissiveActionOutput):
@@ -63,15 +61,11 @@ class ListQuestionsModUserOutput(PermissiveActionOutput):
 
 class PackagesOutput(PermissiveActionOutput):
     id: float | None = OutputField(example_values=[1])
-    name: str | None = OutputField(
-        example_values=["Distribute Tanium Standard Utilities"]
-    )
+    name: str | None = OutputField(example_values=["Distribute Tanium Standard Utilities"])
 
 
 class QuestionOutput(PermissiveActionOutput):
-    id: float | None = OutputField(
-        cef_types=["taniumrest question id"], example_values=[56071]
-    )
+    id: float | None = OutputField(cef_types=["taniumrest question id"], example_values=[56071])
 
 
 class SavedQuestionOutput(PermissiveActionOutput):
@@ -146,9 +140,7 @@ def list_questions(
                 for q in response.get("data", [])
                 if q.get("id")
             ]
-            soar.set_summary(
-                ListQuestionsSummaryOutput(num_saved_questions=len(results))
-            )
+            soar.set_summary(ListQuestionsSummaryOutput(num_saved_questions=len(results)))
             soar.set_message(f"Num saved questions: {len(results)}")
         else:
             endpoint = API_V2_QUESTIONS

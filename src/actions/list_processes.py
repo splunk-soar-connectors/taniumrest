@@ -78,9 +78,7 @@ class ListProcessesResultSetsOutput(PermissiveActionOutput):
     expire_seconds: float | None = OutputField(example_values=[0])
     filtered_row_count: float | None = OutputField(example_values=[35])
     filtered_row_count_machines: float | None = OutputField(example_values=[53])
-    id: float | None = OutputField(
-        cef_types=["taniumrest question id"], example_values=[58456]
-    )
+    id: float | None = OutputField(cef_types=["taniumrest question id"], example_values=[58456])
     issue_seconds: float | None = OutputField(example_values=[0])
     item_count: float | None = OutputField(example_values=[35])
     mr_passed: float | None = OutputField(example_values=[2])
@@ -168,9 +166,7 @@ def list_processes(
 
     with get_client(asset) as client:
         if params.group_name:
-            grp_response = client.request(
-                "GET", endpoint_group_by_name(params.group_name)
-            )
+            grp_response = client.request("GET", endpoint_group_by_name(params.group_name))
             grp_data = grp_response.get("data")
             if not grp_data:
                 raise ActionFailure(f"No group exists with name '{params.group_name}'")
@@ -201,11 +197,7 @@ def list_processes(
     result_sets = output.data.result_sets if output.data else None
     num_results = result_sets[0].row_count or 0 if result_sets else 0
     soar.set_summary(
-        ListProcessesSummaryOutput(
-            num_results=int(num_results), timeout_seconds=timeout_seconds
-        )
+        ListProcessesSummaryOutput(num_results=int(num_results), timeout_seconds=timeout_seconds)
     )
-    soar.set_message(
-        f"Num results: {int(num_results)}, Timeout seconds: {timeout_seconds}"
-    )
+    soar.set_message(f"Num results: {int(num_results)}, Timeout seconds: {timeout_seconds}")
     return output

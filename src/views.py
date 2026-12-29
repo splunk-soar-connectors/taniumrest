@@ -38,9 +38,7 @@ def run_query_view(context: ViewContext, outputs: list[RunQueryOutput]) -> dict:
     return _result_sets_context("Run Query Results", context, outputs)
 
 
-def list_processes_view(
-    context: ViewContext, outputs: list[ListProcessesOutput]
-) -> dict:
+def list_processes_view(context: ViewContext, outputs: list[ListProcessesOutput]) -> dict:
     return _result_sets_context("List Processes Results", context, outputs)
 
 

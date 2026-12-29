@@ -91,21 +91,15 @@ class ExecuteActionFilesOutput(PermissiveActionOutput):
     bytes_total: float | None = OutputField(example_values=[39221])
     cache_status: str | None = OutputField(example_values=["Cached"])
     download_seconds: float | None = None
-    download_start_time: str | None = OutputField(
-        example_values=["2021-11-16T18:53:31Z"]
-    )
+    download_start_time: str | None = OutputField(example_values=["2021-11-16T18:53:31Z"])
     hash: str | None = OutputField(
         example_values=[
             "b6c7534b828ff6e28f1467041a6f6f9a5ad7a7f4ac367c5425f16e249c77ec30"  # pragma: allowlist secret
         ]
     )
     id: float | None = OutputField(example_values=[73])
-    last_download_progress_time: str | None = OutputField(
-        example_values=["2021-11-16T18:53:31Z"]
-    )
-    name: str | None = OutputField(
-        example_values=["clean-stale-tanium-client-data.vbs"]
-    )
+    last_download_progress_time: str | None = OutputField(example_values=["2021-11-16T18:53:31Z"])
+    name: str | None = OutputField(example_values=["clean-stale-tanium-client-data.vbs"])
     size: float | None = OutputField(example_values=[39221])
     source: str | None = None
     status: float | None = OutputField(example_values=[200])
@@ -131,9 +125,7 @@ class ExecuteActionVerifyGroupOutput(PermissiveActionOutput):
 class ExecuteActionPackageSpecOutput(PermissiveActionOutput):
     available_time: str | None = OutputField(example_values=["2001-01-01T00:00:00Z"])
     command: str | None = OutputField(
-        example_values=[
-            'cmd /c mkdir C:\\Users\\Administrator\\test123\\"TestDirectory"'
-        ]
+        example_values=['cmd /c mkdir C:\\Users\\Administrator\\test123\\"TestDirectory"']
     )
     command_timeout: float | None = OutputField(example_values=[600])
     content_set: ExecuteActionContentSetOutput | None = None
@@ -148,12 +140,8 @@ class ExecuteActionPackageSpecOutput(PermissiveActionOutput):
     last_update: str | None = OutputField(example_values=["2019-09-16T07:43:57Z"])
     mod_user: ExecuteActionModUserOutput | None = None
     modification_time: str | None = OutputField(example_values=["2001-01-01T00:00:00Z"])
-    source_id: float | None = OutputField(
-        column_name="PACKAGE ID", example_values=[500]
-    )
-    name: str | None = OutputField(
-        column_name="PACKAGE NAME", example_values=["make directory"]
-    )
+    source_id: float | None = OutputField(column_name="PACKAGE ID", example_values=[500])
+    name: str | None = OutputField(column_name="PACKAGE NAME", example_values=["make directory"])
     parameter_definition: str | None = None
     parameters: list[ParametersOutput] | None = None
     process_group_flag: bool | None = None
@@ -180,18 +168,12 @@ class ExecuteActionOutput(PermissiveActionOutput):
         column_name="ACTION ID",
         example_values=[482],
     )
-    name: str | None = OutputField(
-        column_name="NAME", example_values=["test action start 7"]
-    )
-    expire_seconds: float | None = OutputField(
-        column_name="EXPIRE SECONDS", example_values=[600]
-    )
+    name: str | None = OutputField(column_name="NAME", example_values=["test action start 7"])
+    expire_seconds: float | None = OutputField(column_name="EXPIRE SECONDS", example_values=[600])
     start_time: str | None = OutputField(
         column_name="START TIME", example_values=["2019-09-16T07:43:57Z"]
     )
-    issue_seconds: float | None = OutputField(
-        column_name="ISSUE SECONDS", example_values=[0]
-    )
+    issue_seconds: float | None = OutputField(column_name="ISSUE SECONDS", example_values=[0])
     distribute_seconds: float | None = OutputField(
         column_name="DISTRIBUTE SECONDS", example_values=[0]
     )
@@ -232,9 +214,7 @@ def _build_summary(poll_result: ActionPollResult) -> ExecuteActionSummaryOutput:
 def execute_action(
     params: ExecuteActionParams, soar: SOARClient, asset: Asset
 ) -> ExecuteActionOutput:
-    validate_action_params(
-        params.expire_seconds, params.distribute_seconds, params.issue_seconds
-    )
+    validate_action_params(params.expire_seconds, params.distribute_seconds, params.issue_seconds)
     with get_client(asset) as client:
         result = run_action(
             client,
@@ -259,9 +239,7 @@ def execute_action(
                 param=params.model_dump(mode="json"),
             )
             action_result.add_data(result)
-            action_result.set_summary(
-                _build_summary(poll_result).model_dump(by_alias=True)
-            )
+            action_result.set_summary(_build_summary(poll_result).model_dump(by_alias=True))
             return action_result  # type: ignore[return-value]
     soar.set_summary(_build_summary(poll_result))
     soar.set_message(poll_result.message)

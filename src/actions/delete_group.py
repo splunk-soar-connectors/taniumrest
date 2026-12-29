@@ -42,14 +42,10 @@ class DeleteGroupOutput(ActionOutput):
 
 
 class DeleteGroupSummaryOutput(ActionOutput):
-    group_id: int = OutputField(
-        cef_types=["taniumrest group id"], example_values=[1234]
-    )
+    group_id: int = OutputField(cef_types=["taniumrest group id"], example_values=[1234])
 
 
-def delete_group(
-    params: DeleteGroupParams, soar: SOARClient, asset: Asset
-) -> DeleteGroupOutput:
+def delete_group(params: DeleteGroupParams, soar: SOARClient, asset: Asset) -> DeleteGroupOutput:
     if params.group_id < 0:
         raise ActionFailure(
             "Please provide a valid non-negative integer value in the 'group_id' action parameter"

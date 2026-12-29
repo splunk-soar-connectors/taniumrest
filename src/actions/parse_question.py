@@ -96,11 +96,7 @@ def parse_question(
             API_V2_PARSE_QUESTION,
             json={"text": params.query_text},
         )
-    results = [
-        ParseQuestionOutput.model_validate(item) for item in response.get("data", [])
-    ]
-    soar.set_summary(
-        ParseQuestionSummaryOutput(number_of_parsed_questions=len(results))
-    )
+    results = [ParseQuestionOutput.model_validate(item) for item in response.get("data", [])]
+    soar.set_summary(ParseQuestionSummaryOutput(number_of_parsed_questions=len(results)))
     soar.set_message(f"Number of parsed questions: {len(results)}")
     return results

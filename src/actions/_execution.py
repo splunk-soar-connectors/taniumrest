@@ -73,13 +73,9 @@ def run_action(
     parameter_definition: dict[str, Any] | None = None
     if raw_pd:
         try:
-            parameter_definition = (
-                json.loads(raw_pd) if not isinstance(raw_pd, dict) else raw_pd
-            )
+            parameter_definition = json.loads(raw_pd) if not isinstance(raw_pd, dict) else raw_pd
         except Exception as e:
-            raise ActionFailure(
-                f"Error parsing package parameter_definition: {e}"
-            ) from e
+            raise ActionFailure(f"Error parsing package parameter_definition: {e}") from e
 
     package_param: list[dict[str, Any]] = []
     if parameter_definition and parameter_definition.get("parameters"):

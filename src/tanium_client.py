@@ -67,9 +67,7 @@ class TaniumClient:
         try:
             return self._client.request(method, url, **kwargs)
         except httpx.RequestError as e:
-            raise ActionFailure(
-                f"Error connecting to '{self._base_url}'. Detail: {e}"
-            ) from e
+            raise ActionFailure(f"Error connecting to '{self._base_url}'. Detail: {e}") from e
 
     def request_raw(
         self,
@@ -110,9 +108,7 @@ class TaniumClient:
         try:
             return response.json()
         except Exception as e:
-            raise ActionFailure(
-                f"Unable to parse JSON response from '{endpoint}': {e}"
-            ) from e
+            raise ActionFailure(f"Unable to parse JSON response from '{endpoint}': {e}") from e
 
     def _raise_for_status(self, response: httpx.Response) -> None:
         if not response.is_error:

@@ -81,11 +81,7 @@ def _get_action_result_counts(response: dict[str, Any]) -> dict[str, int]:
     for result_set in (response.get("data") or {}).get("result_sets") or []:
         columns = result_set.get("columns") or []
         status_index = next(
-            (
-                i
-                for i, col in enumerate(columns)
-                if col.get("name") == "Action Statuses"
-            ),
+            (i for i, col in enumerate(columns) if col.get("name") == "Action Statuses"),
             None,
         )
         if status_index is None:
@@ -106,11 +102,7 @@ def _get_action_result_counts(response: dict[str, Any]) -> dict[str, int]:
             if not isinstance(status_values, list):
                 status_values = [status_values]
             raw_status = next(
-                (
-                    v.get("text")
-                    for v in status_values
-                    if isinstance(v, dict) and v.get("text")
-                ),
+                (v.get("text") for v in status_values if isinstance(v, dict) and v.get("text")),
                 None,
             )
             status = _parse_action_status(raw_status)
@@ -158,9 +150,7 @@ def poll_action_completion(
     while elapsed <= max_wait:
         if action_id is None:
             try:
-                sa_response = client.request(
-                    "GET", endpoint_saved_action(result.saved_action_id)
-                )
+                sa_response = client.request("GET", endpoint_saved_action(result.saved_action_id))
             except ActionFailure as e:
                 return _fail(result, str(e))
             try:
@@ -190,14 +180,10 @@ def poll_action_completion(
             action_status = str(action_data.get("status") or "").lower()
             result.action_status = action_status
             if action_status in {"stopped", "expired"}:
-                return _fail(
-                    result, f"Action {action_id} ended with status '{action_status}'"
-                )
+                return _fail(result, f"Action {action_id} ended with status '{action_status}'")
 
             try:
-                result_response = client.request(
-                    "GET", endpoint_action_result_data(action_id)
-                )
+                result_response = client.request("GET", endpoint_action_result_data(action_id))
             except ActionFailure as e:
                 return _fail(result, str(e))
             counts = _get_action_result_counts(result_response)
@@ -218,7 +204,9 @@ def poll_action_completion(
                 and counts["completed"] == counts["expected"]
                 and counts["running"] == 0
             ):
-                msg = f"Successfully completed action {action_id} on {counts['completed']} endpoints"
+                msg = (
+                    f"Successfully completed action {action_id} on {counts['completed']} endpoints"
+                )
                 result.message = msg
                 return result
 

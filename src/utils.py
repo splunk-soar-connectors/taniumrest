@@ -36,9 +36,7 @@ def normalize_result_data(response: dict[str, Any]) -> dict[str, Any]:
 def get_response_data(response_data: Any, resource_name: str) -> dict[str, Any]:
     if isinstance(response_data, list):
         if len(response_data) != 1:
-            raise ActionFailure(
-                f"Expected one {resource_name}, got {len(response_data)}"
-            )
+            raise ActionFailure(f"Expected one {resource_name}, got {len(response_data)}")
         item = response_data[0]
     elif isinstance(response_data, dict):
         item = response_data

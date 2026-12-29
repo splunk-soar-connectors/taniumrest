@@ -53,9 +53,7 @@ def make_request(
             "The base URL is taken from the asset configuration."
         )
 
-    endpoint = (
-        params.endpoint if params.endpoint.startswith("/") else f"/{params.endpoint}"
-    )
+    endpoint = params.endpoint if params.endpoint.startswith("/") else f"/{params.endpoint}"
 
     extra_headers: dict = {}
     if params.headers:
@@ -76,9 +74,7 @@ def make_request(
     json_body = None
     raw_body = None
     if params.body:
-        content_type = (
-            httpx.Headers(extra_headers).get("Content-Type", "application/json").lower()
-        )
+        content_type = httpx.Headers(extra_headers).get("Content-Type", "application/json").lower()
         if "json" in content_type:
             try:
                 json_body = json.loads(params.body)

@@ -74,25 +74,19 @@ class TaniumSessionAuth(httpx.Auth):
                 msg = response.json().get("text") or response.text
             except Exception:
                 msg = response.text or "Empty response"
-            raise ActionFailure(
-                f"Authentication failed. Status {response.status_code}: {msg}"
-            )
+            raise ActionFailure(f"Authentication failed. Status {response.status_code}: {msg}")
 
         try:
             session_id = response.json().get("data", {}).get("session")
         except Exception as e:
-            raise ActionFailure(
-                "Unable to parse authentication response from Tanium"
-            ) from e
+            raise ActionFailure("Unable to parse authentication response from Tanium") from e
         if not session_id:
             raise ActionFailure("Failed to obtain session token from Tanium")
 
         self._asset.auth_state["session_id"] = session_id
         return session_id
 
-    def auth_flow(
-        self, request: httpx.Request
-    ) -> Generator[httpx.Request, httpx.Response]:
+    def auth_flow(self, request: httpx.Request) -> Generator[httpx.Request, httpx.Response]:
         request.headers["session"] = self._get_cached_session() or self._login()
         response = yield request
 
@@ -107,6 +101,4 @@ def get_auth(asset: Asset, *, verify_ssl: bool | None = None) -> httpx.Auth:
         return StaticTokenAuth(asset.api_token, token_type="", header_name="session")
     if asset.username and asset.password:
         return TaniumSessionAuth(asset, verify_ssl=verify_ssl)
-    raise ActionFailure(
-        "Please provide either an API token, or username and password credentials"
-    )
+    raise ActionFailure("Please provide either an API token, or username and password credentials")

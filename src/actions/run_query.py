@@ -93,9 +93,7 @@ class RunQueryResultSetsOutput(PermissiveActionOutput):
     expire_seconds: float | None = OutputField(example_values=[0])
     filtered_row_count: float | None = OutputField(example_values=[1])
     filtered_row_count_machines: float | None = OutputField(example_values=[1])
-    id: float | None = OutputField(
-        cef_types=["taniumrest question id"], example_values=[58377]
-    )
+    id: float | None = OutputField(cef_types=["taniumrest question id"], example_values=[58377])
     issue_seconds: float | None = OutputField(example_values=[0])
     item_count: float | None = OutputField(example_values=[1])
     mr_passed: float | None = OutputField(example_values=[1])
@@ -168,10 +166,7 @@ def _poll_results(
         percentage_returned = float(mr_tested) / float(estimated_total) * 100
         num_results = _count_rows(data)
 
-        if (
-            return_when_n_results_available
-            and num_results >= return_when_n_results_available
-        ):
+        if return_when_n_results_available and num_results >= return_when_n_results_available:
             return normalize_result_data(response)
         if wait_for_n_results_available and num_results < wait_for_n_results_available:
             continue
@@ -214,9 +209,7 @@ def _create_sensor_dict(
     for pd_param in parameter_definition["parameters"]:
         if param_idx[0] >= len(param_list):
             raise ActionFailure("Not enough parameter values provided for the sensor")
-        parameters.append(
-            {"key": f"||{pd_param['key']}||", "value": param_list[param_idx[0]]}
-        )
+        parameters.append({"key": f"||{pd_param['key']}||", "value": param_list[param_idx[0]]})
         param_idx[0] += 1
 
     return {
@@ -230,19 +223,13 @@ def _load_full_sensors_to_obj(
     client: TaniumClient, obj: Any, param_list: list[Any], param_idx: list[int]
 ) -> Any:
     if isinstance(obj, list):
-        return [
-            _load_full_sensors_to_obj(client, item, param_list, param_idx)
-            for item in obj
-        ]
+        return [_load_full_sensors_to_obj(client, item, param_list, param_idx) for item in obj]
     if isinstance(obj, dict):
         if "sensor" in obj:
-            obj["sensor"] = _create_sensor_dict(
-                client, obj["sensor"], param_list, param_idx
-            )
+            obj["sensor"] = _create_sensor_dict(client, obj["sensor"], param_list, param_idx)
             return obj
         return {
-            k: _load_full_sensors_to_obj(client, v, param_list, param_idx)
-            for k, v in obj.items()
+            k: _load_full_sensors_to_obj(client, v, param_list, param_idx) for k, v in obj.items()
         }
     return obj
 
@@ -261,9 +248,7 @@ def _parameterize_query(client: TaniumClient, query: dict[str, Any]) -> dict[str
     )
 
     if param_idx[0] and param_idx[0] != len(query["parameter_values"]):
-        raise ActionFailure(
-            "Please provide the exact number of parameters expected by the sensor"
-        )
+        raise ActionFailure("Please provide the exact number of parameters expected by the sensor")
     return question_data
 
 
@@ -276,17 +261,11 @@ def _parse_and_validate_question(
     parsed = response.get("data", [])
 
     if len(parsed) != 1:
-        raise ActionFailure(
-            "Please provide a valid parsed question accepted by Tanium server"
-        )
+        raise ActionFailure("Please provide a valid parsed question accepted by Tanium server")
 
-    resp_text = (
-        parsed[0].get("question_text", "").lower().replace('"', "").replace("'", "")
-    )
+    resp_text = parsed[0].get("question_text", "").lower().replace('"', "").replace("'", "")
     if resp_text != query_text.lower().replace('"', "").replace("'", ""):
-        raise ActionFailure(
-            "Please provide a valid parsed question accepted by Tanium server"
-        )
+        raise ActionFailure("Please provide a valid parsed question accepted by Tanium server")
 
     question_data = (
         _parameterize_query(client, parsed[0])
@@ -298,9 +277,7 @@ def _parse_and_validate_question(
 
 
 def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> RunQueryOutput:
-    results_percentage = (
-        99 if asset.results_percentage is None else asset.results_percentage
-    )
+    results_percentage = 99 if asset.results_percentage is None else asset.results_percentage
     timeout_seconds = params.timeout_seconds
     return_when_n = params.return_when_n_results_available
     wait_for_n = params.wait_for_n_results_available
@@ -331,9 +308,7 @@ def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> RunQuer
             )
             sq_data = sq_response.get("data")
             if not sq_data:
-                raise ActionFailure(
-                    f"No saved question exists with name '{params.query_text}'"
-                )
+                raise ActionFailure(f"No saved question exists with name '{params.query_text}'")
             sq = get_response_data(sq_data, "saved question")
             response = _poll_results(
                 client,
@@ -352,15 +327,11 @@ def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> RunQuer
                 )
                 grp_data = grp_response.get("data")
                 if not grp_data:
-                    raise ActionFailure(
-                        f"No group exists with name '{params.group_name}'"
-                    )
+                    raise ActionFailure(f"No group exists with name '{params.group_name}'")
                 grp = get_response_data(grp_data, "group")
                 group_context = {"context_group": {"id": grp["id"]}}
 
-            question_data = _parse_and_validate_question(
-                client, params.query_text, group_context
-            )
+            question_data = _parse_and_validate_question(client, params.query_text, group_context)
             question_data["expire_seconds"] = int(timeout_seconds)
 
             post_response = client.request("POST", API_V2_QUESTIONS, json=question_data)
@@ -381,11 +352,7 @@ def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> RunQuer
     result_sets = output.data.result_sets if output.data else None
     number_of_rows = result_sets[0].row_count or 0 if result_sets else 0
     soar.set_summary(
-        RunQuerySummaryOutput(
-            timeout_seconds=timeout_seconds, number_of_rows=int(number_of_rows)
-        )
+        RunQuerySummaryOutput(timeout_seconds=timeout_seconds, number_of_rows=int(number_of_rows))
     )
-    soar.set_message(
-        f"Timeout seconds: {timeout_seconds}, Number of rows: {int(number_of_rows)}"
-    )
+    soar.set_message(f"Timeout seconds: {timeout_seconds}, Number of rows: {int(number_of_rows)}")
     return output

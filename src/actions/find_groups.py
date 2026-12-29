@@ -34,12 +34,8 @@ class FindGroupsParams(Params):
 
 class FindGroupsComputerSpecsOutput(PermissiveActionOutput):
     id: float | None = OutputField(example_values=[1234])
-    computer_name: str | None = OutputField(
-        cef_types=["host name"], example_values=["host1"]
-    )
-    ip_address: str | None = OutputField(
-        cef_types=["ip"], example_values=["10.20.30.40"]
-    )
+    computer_name: str | None = OutputField(cef_types=["host name"], example_values=["host1"])
+    ip_address: str | None = OutputField(cef_types=["ip"], example_values=["10.20.30.40"])
 
 
 class FindGroupsOutput(PermissiveActionOutput):
@@ -63,15 +59,9 @@ class FindGroupsSummaryOutput(ActionOutput):
     ip_address_count: int = OutputField(example_values=[0])
 
 
-def find_groups(
-    params: FindGroupsParams, soar: SOARClient, asset: Asset
-) -> list[FindGroupsOutput]:
-    computer_names = [
-        v.strip() for v in (params.computer_names or "").split(",") if v.strip()
-    ]
-    ip_addresses = [
-        v.strip() for v in (params.ip_addresses or "").split(",") if v.strip()
-    ]
+def find_groups(params: FindGroupsParams, soar: SOARClient, asset: Asset) -> list[FindGroupsOutput]:
+    computer_names = [v.strip() for v in (params.computer_names or "").split(",") if v.strip()]
+    ip_addresses = [v.strip() for v in (params.ip_addresses or "").split(",") if v.strip()]
 
     if not computer_names and not ip_addresses:
         raise ActionFailure(
